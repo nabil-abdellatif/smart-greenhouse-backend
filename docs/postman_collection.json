@@ -1,0 +1,494 @@
+{
+  "info": {
+    "name": "Smart Greenhouse Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sensors - latest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sensors/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sensors",
+            "latest"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sensors - latest (hardware)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sensors/latest?source=hardware",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sensors",
+            "latest"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "hardware"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sensors - history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sensors/history?limit=50&order=desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sensors",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "order",
+              "value": "desc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sensors - post reading (ESP32)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sensors/readings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sensors",
+            "readings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"temperature\": 26.4,\n  \"humidity\": 62.0,\n  \"soil_moisture\": 47.5,\n  \"light_intensity\": 71.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Devices - get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Devices - patch (manual mode)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fan\": {\n    \"is_on\": true,\n    \"speed\": 70\n  },\n  \"servo\": {\n    \"angle\": 90\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Devices - pending commands (ESP32)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices/commands/pending",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "commands",
+            "pending"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Devices - ack command (ESP32)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/devices/commands/1/ack",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "commands",
+            "1",
+            "ack"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"success\": true,\n  \"message\": \"applied\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Settings - get",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "settings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Settings - put (auto/simulation defaults)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "settings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operating_mode\": \"auto\",\n  \"environment_source\": \"simulation\",\n  \"temperature_max\": 30.0,\n  \"temperature_min\": 18.0,\n  \"humidity_max\": 80.0,\n  \"humidity_min\": 40.0,\n  \"soil_moisture_min\": 35.0,\n  \"light_min\": 40.0,\n  \"hysteresis_temperature\": 1.0,\n  \"hysteresis_humidity\": 5.0,\n  \"hysteresis_soil_moisture\": 5.0,\n  \"hysteresis_light\": 35.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Settings - put (manual mode)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "settings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operating_mode\": \"manual\",\n  \"environment_source\": \"simulation\",\n  \"temperature_max\": 30.0,\n  \"temperature_min\": 18.0,\n  \"humidity_max\": 80.0,\n  \"humidity_min\": 40.0,\n  \"soil_moisture_min\": 35.0,\n  \"light_min\": 40.0,\n  \"hysteresis_temperature\": 1.0,\n  \"hysteresis_humidity\": 5.0,\n  \"hysteresis_soil_moisture\": 5.0,\n  \"hysteresis_light\": 35.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Settings - put (manual + hardware)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "settings"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operating_mode\": \"manual\",\n  \"environment_source\": \"hardware\",\n  \"temperature_max\": 30.0,\n  \"temperature_min\": 18.0,\n  \"humidity_max\": 80.0,\n  \"humidity_min\": 40.0,\n  \"soil_moisture_min\": 35.0,\n  \"light_min\": 40.0,\n  \"hysteresis_temperature\": 1.0,\n  \"hysteresis_humidity\": 5.0,\n  \"hysteresis_soil_moisture\": 5.0,\n  \"hysteresis_light\": 35.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Alerts - list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/alerts?unread_only=false",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "alerts"
+          ],
+          "query": [
+            {
+              "key": "unread_only",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Alerts - mark read",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/alerts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "alerts",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_read\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Alerts - read all",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/alerts/read-all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "alerts",
+            "read-all"
+          ]
+        }
+      }
+    },
+    {
+      "name": "System - status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/system/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "system",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "System - simulation stop",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/system/simulation/stop",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "system",
+            "simulation",
+            "stop"
+          ]
+        }
+      }
+    },
+    {
+      "name": "System - simulation start",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/system/simulation/start",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "system",
+            "simulation",
+            "start"
+          ]
+        }
+      }
+    },
+    {
+      "name": "System - simulation reset",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/system/simulation/reset",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "system",
+            "simulation",
+            "reset"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Predictions - latest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/predictions/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "predictions",
+            "latest"
+          ]
+        }
+      }
+    }
+  ]
+}

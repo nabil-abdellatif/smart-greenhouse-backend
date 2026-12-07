@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.env
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
+
+# SQLite temporary files
+*.db-shm
+*.db-wal
+*.db-journal
